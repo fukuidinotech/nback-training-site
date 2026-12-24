@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """nback-training-site の共通部分（head の alternate・ヘッダー・フッター・更新日）を
-全言語ぶん書き戻す。
+全言語ぶん書き戻す。sitemap.xml も作る。
 
 各 HTML は次の3つの目印を持つ。目印のあいだはこのスクリプトが上書きするので、
 手で書かない。目印の外（title / description / 本文）だけを手で書く。
@@ -283,6 +283,17 @@ def apply(text: str, lang: str, page: str) -> str:
     return text
 
 
+def sitemap() -> str:
+    """Search Console に渡す一覧。URL は各ページの canonical と同じにする（転送ページの en/ は入れない）"""
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for lang in LANGS:
+        for page in PAGES:
+            out.append(f"  <url><loc>{url_for(lang, page)}</loc></url>")
+    out.append("</urlset>")
+    return "\n".join(out) + "\n"
+
+
 def main() -> int:
     check = "--check" in sys.argv
     stale, missing = [], []
@@ -298,6 +309,12 @@ def main() -> int:
                 stale.append(str(path.relative_to(ROOT)))
                 if not check:
                     path.write_text(after, encoding="utf-8")
+
+    path, after = ROOT / "sitemap.xml", sitemap()
+    if not path.exists() or path.read_text(encoding="utf-8") != after:
+        stale.append(path.name)
+        if not check:
+            path.write_text(after, encoding="utf-8")
 
     for name in missing:
         print(f"無い: {name}")
