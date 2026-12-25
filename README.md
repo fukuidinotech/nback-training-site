@@ -46,4 +46,12 @@
   <a href="https://fukuidinotech.github.io/nback-training-site/vi/">Tiếng Việt</a>
   ·
   <a href="https://fukuidinotech.github.io/nback-training-site/he/">עברית</a>
+  ·
+  <a href="https://fukuidinotech.github.io/nback-training-site/uk/">Українська</a>
+  ·
+  <a href="https://fukuidinotech.github.io/nback-training-site/hi/">हिन्दी</a>
+  ·
+  <a href="https://fukuidinotech.github.io/nback-training-site/th/">ไทย</a>
+  ·
+  <a href="https://fukuidinotech.github.io/nback-training-site/tr/">Türkçe</a>
 </p>

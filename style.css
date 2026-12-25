@@ -47,7 +47,7 @@ html:lang(ko) {
 
 /* DM Sans はキリル文字を持たない。既定の並びだと Windows で「Yu Gothic（日本語書体）」に
    落ちるので、CJK を含まない並びを当てる。ラテン部分（N-Back など）は DM Sans のまま。 */
-html:lang(ru) {
+html:lang(ru), html:lang(uk) {
   --font-body: var(--font-latin), "Segoe UI", "Noto Sans", Arial, sans-serif;
 }
 
@@ -81,6 +81,32 @@ html:lang(he) .eyebrow, html:lang(he) .legal .meta, html:lang(he) .stat .value {
 html:lang(vi) {
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 }
+
+/* タイ文字・デーヴァナーガリーも DM Sans に無い。vi と同じく本文ごと端末の書体にする */
+html:lang(th) {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", Roboto, "Noto Sans Thai", sans-serif;
+}
+
+html:lang(hi) {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", Roboto, "Noto Sans Devanagari", sans-serif;
+}
+
+/* デーヴァナーガリーは上の横線で字がつながり、タイ文字は上下に記号が付く。letter-spacing で切れ・ずれが出るので
+   戻し、詰めた行間は記号が当たらない高さに広げる。等幅の欄も本文の書体に戻す（理由は ar と同じ） */
+html:lang(th) .eyebrow, html:lang(th) h1, html:lang(th) h2,
+html:lang(th) .stat .value-word, html:lang(th) .stat .label, html:lang(th) .legal h4,
+html:lang(hi) .eyebrow, html:lang(hi) h1, html:lang(hi) h2,
+html:lang(hi) .stat .value-word, html:lang(hi) .stat .label, html:lang(hi) .legal h4 {
+  letter-spacing: normal;
+}
+
+html:lang(th) .eyebrow, html:lang(th) .legal .meta, html:lang(th) .stat .value-word,
+html:lang(hi) .eyebrow, html:lang(hi) .legal .meta, html:lang(hi) .stat .value-word {
+  font-family: var(--font-body);
+}
+
+html:lang(th) h1, html:lang(hi) h1 { line-height: 1.4; }
+html:lang(th) .stat .value-word, html:lang(hi) .stat .value-word { line-height: 1.6; }
 
 body {
   font-family: var(--font-body);
@@ -502,6 +528,10 @@ footer a:hover {
   padding: 6px;
   list-style: none;
   min-width: 9rem;
+  /* 20 言語で約 620px。ヘッダーは sticky なので、はみ出すと下の言語に届かない。中でスクロールさせる */
+  max-height: calc(100vh - 180px);
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;

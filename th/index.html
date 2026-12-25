@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N-Back Training — ฝึกความจำใช้งาน (Working Memory) ทุกวัน</title>
+<meta name="description" content="เครื่องมือเรียบง่ายสำหรับฝึกแบบทดสอบ N-Back ทุกวัน ซึ่งใช้กันอย่างแพร่หลายในงานวิจัยด้านจิตวิทยาการรู้คิด ออกแบบให้เป็นเครื่องมือวัดผล ไม่ใช่เกมฝึกสมอง">
+<!--chrome:alt-->
+<link rel="canonical" href="https://fukuidinotech.github.io/nback-training-site/th/index.html">
+<link rel="alternate" hreflang="en" href="https://fukuidinotech.github.io/nback-training-site/index.html">
+<link rel="alternate" hreflang="ja" href="https://fukuidinotech.github.io/nback-training-site/ja/index.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fukuidinotech.github.io/nback-training-site/zh-Hans/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fukuidinotech.github.io/nback-training-site/zh-Hant/index.html">
+<link rel="alternate" hreflang="ko" href="https://fukuidinotech.github.io/nback-training-site/ko/index.html">
+<link rel="alternate" hreflang="de" href="https://fukuidinotech.github.io/nback-training-site/de/index.html">
+<link rel="alternate" hreflang="fr" href="https://fukuidinotech.github.io/nback-training-site/fr/index.html">
+<link rel="alternate" hreflang="es" href="https://fukuidinotech.github.io/nback-training-site/es/index.html">
+<link rel="alternate" hreflang="pt" href="https://fukuidinotech.github.io/nback-training-site/pt/index.html">
+<link rel="alternate" hreflang="it" href="https://fukuidinotech.github.io/nback-training-site/it/index.html">
+<link rel="alternate" hreflang="ru" href="https://fukuidinotech.github.io/nback-training-site/ru/index.html">
+<link rel="alternate" hreflang="pl" href="https://fukuidinotech.github.io/nback-training-site/pl/index.html">
+<link rel="alternate" hreflang="nl" href="https://fukuidinotech.github.io/nback-training-site/nl/index.html">
+<link rel="alternate" hreflang="ar" href="https://fukuidinotech.github.io/nback-training-site/ar/index.html">
+<link rel="alternate" hreflang="vi" href="https://fukuidinotech.github.io/nback-training-site/vi/index.html">
+<link rel="alternate" hreflang="he" href="https://fukuidinotech.github.io/nback-training-site/he/index.html">
+<link rel="alternate" hreflang="uk" href="https://fukuidinotech.github.io/nback-training-site/uk/index.html">
+<link rel="alternate" hreflang="hi" href="https://fukuidinotech.github.io/nback-training-site/hi/index.html">
+<link rel="alternate" hreflang="th" href="https://fukuidinotech.github.io/nback-training-site/th/index.html">
+<link rel="alternate" hreflang="tr" href="https://fukuidinotech.github.io/nback-training-site/tr/index.html">
+<link rel="alternate" hreflang="x-default" href="https://fukuidinotech.github.io/nback-training-site/index.html">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="icon" href="../images/app-icon.png">
+<link rel="apple-touch-icon" href="../images/app-icon.png">
+<link rel="stylesheet" href="../style.css?v=53e357a6">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fukuidinotech.github.io/nback-training-site/th/index.html">
+<meta property="og:title" content="N-Back Training — ฝึกความจำใช้งาน (Working Memory) ทุกวัน">
+<meta property="og:description" content="เครื่องมือเรียบง่ายสำหรับฝึกแบบทดสอบ N-Back ทุกวัน ซึ่งใช้กันอย่างแพร่หลายในงานวิจัยด้านจิตวิทยาการรู้คิด ออกแบบให้เป็นเครื่องมือวัดผล ไม่ใช่เกมฝึกสมอง">
+<meta property="og:image" content="https://fukuidinotech.github.io/nback-training-site/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/chrome:alt-->
+</head>
+<body>
+
+<!--chrome:head-->
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">N</span>
+      <span>N-Back Training</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" aria-current="page">หน้าแรก</a>
+      <a href="privacy.html">ความเป็นส่วนตัว</a>
+      <a href="terms.html">ข้อกำหนด</a>
+      <a href="disclaimer.html">ข้อจำกัดความรับผิดชอบ</a>
+      <details class="langpick">
+        <summary aria-label="เลือกภาษา">ไทย</summary>
+        <ul>
+          <li><a lang="en" hreflang="en" href="../index.html">English</a></li>
+          <li><a lang="ja" hreflang="ja" href="../ja/index.html">日本語</a></li>
+          <li><a lang="zh-Hans" hreflang="zh-Hans" href="../zh-Hans/index.html">简体中文</a></li>
+          <li><a lang="zh-Hant" hreflang="zh-Hant" href="../zh-Hant/index.html">繁體中文</a></li>
+          <li><a lang="ko" hreflang="ko" href="../ko/index.html">한국어</a></li>
+          <li><a lang="de" hreflang="de" href="../de/index.html">Deutsch</a></li>
+          <li><a lang="fr" hreflang="fr" href="../fr/index.html">Français</a></li>
+          <li><a lang="es" hreflang="es" href="../es/index.html">Español</a></li>
+          <li><a lang="pt" hreflang="pt" href="../pt/index.html">Português</a></li>
+          <li><a lang="it" hreflang="it" href="../it/index.html">Italiano</a></li>
+          <li><a lang="ru" hreflang="ru" href="../ru/index.html">Русский</a></li>
+          <li><a lang="pl" hreflang="pl" href="../pl/index.html">Polski</a></li>
+          <li><a lang="nl" hreflang="nl" href="../nl/index.html">Nederlands</a></li>
+          <li><a lang="ar" hreflang="ar" href="../ar/index.html">العربية</a></li>
+          <li><a lang="vi" hreflang="vi" href="../vi/index.html">Tiếng Việt</a></li>
+          <li><a lang="he" hreflang="he" href="../he/index.html">עברית</a></li>
+          <li><a lang="uk" hreflang="uk" href="../uk/index.html">Українська</a></li>
+          <li><a lang="hi" hreflang="hi" href="../hi/index.html">हिन्दी</a></li>
+          <li><a lang="th" hreflang="th" href="index.html" aria-current="true">ไทย</a></li>
+          <li><a lang="tr" hreflang="tr" href="../tr/index.html">Türkçe</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+<!--/chrome:head-->
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">ความจำใช้งาน · ฝึกทุกวัน</div>
+    <h1>ฝึก<span class="accent">ความจำใช้งาน</span><br>ด้วย N-Back ทุกวัน</h1>
+    <p class="lede">เครื่องมือฝึกที่เรียบง่ายสำหรับทำแบบทดสอบ N-Back ทุกวัน ซึ่งใช้กันอย่างแพร่หลายในงานวิจัยด้านจิตวิทยาการรู้คิด ออกแบบให้เป็นเครื่องมือวัดผลเพื่อการบันทึกและความสม่ำเสมอ ไม่ใช่เกมฝึกสมอง</p>
+    <div class="cta-row">
+      <a class="app-store-badge" href="https://apps.apple.com/app/n-back-brain-trainer/id6761675343" target="_blank" rel="noopener">
+        <img src="../images/badges/app-store-th-th.svg"
+             width="157" height="52" alt="ดาวน์โหลดได้จาก App Store">
+      </a>
+      <a class="btn btn-secondary" href="#features">ดูคุณสมบัติ</a>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <h2>คุณสมบัติ</h2>
+    <p class="section-lede">ตัดสิ่งรบกวนออก ออกแบบให้จดจ่อกับการฝึกและการบันทึกผลเท่านั้น</p>
+    <div class="grid">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Dual N-Back: ตำแหน่ง + เสียง</h3>
+        <p>ติดตามตำแหน่งบนตาราง 3×3 และเสียงอ่านตัวอักษรไปพร้อมกัน ตามรูปแบบมาตรฐานที่ใช้ในงานวิจัย</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>บันทึกและกราฟรายวัน</h3>
+        <p>ดูคะแนน ความแม่นยำ และการเปลี่ยนแปลงของระดับ N ในแต่ละวันด้วย Swift Charts แดชบอร์ดวัดผลที่ช่วยให้ฝึกได้อย่างสม่ำเสมอ</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>ซิงค์ผ่าน iCloud โดยอัตโนมัติ</h3>
+        <p>SwiftData และ CloudKit ซิงค์ข้อมูลระหว่างอุปกรณ์ของคุณโดยอัตโนมัติ เปลี่ยนเครื่องแล้วบันทึกก็ยังอยู่</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3>รองรับ Game Center</h3>
+        <p>ลีดเดอร์บอร์ด 3 รายการและความสำเร็จ 8 รายการ เปรียบเทียบกับตัวเอง และกับคนทั่วโลก</p>
+      </div>
+      <div class="card">
+        <span class="num">05</span>
+        <h3>ไม่มีโฆษณาระหว่างการฝึก</h3>
+        <p>เราไม่แสดงโฆษณาระหว่างการฝึกเลย เพื่อไม่ให้รบกวนสมาธิของคุณ นี่คือกฎเหล็กของเรา</p>
+      </div>
+      <div class="card">
+        <span class="num">06</span>
+        <h3>20 ภาษา</h3>
+        <p>อินเทอร์เฟซรองรับ 20 ภาษาและเปลี่ยนตามการตั้งค่าของอุปกรณ์ ส่วนเสียงอ่านยังคงเป็นตัวอักษรภาษาอังกฤษ ซึ่งเป็นชุดสิ่งเร้ามาตรฐานที่ใช้ในงานวิจัย</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>ข้อมูลจำเพาะ</h2>
+    <p class="section-lede">มีฟีเจอร์เท่าที่จำเป็น ในขนาดที่พอดี</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="value">2</span>
+        <span class="label">รูปแบบสิ่งเร้า</span>
+      </div>
+      <div class="stat">
+        <span class="value">N=1–7</span>
+        <span class="label">ระดับความยาก</span>
+      </div>
+      <div class="stat">
+        <span class="value">10</span>
+        <span class="label">ธีม</span>
+      </div>
+      <div class="stat">
+        <span class="value value-word">ฟรี</span>
+        <span class="label">มีโฆษณา หรือไม่มีโฆษณาเมื่อสมัครสมาชิก</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--chrome:foot-->
+<footer>
+  <div class="container">
+    <div>
+      <a href="privacy.html">นโยบายความเป็นส่วนตัว</a>
+      <a href="terms.html">ข้อกำหนดการใช้งาน</a>
+      <a href="disclaimer.html">ข้อจำกัดความรับผิดชอบ</a>
+      <a href="mailto:fukuidinotech@gmail.com">ติดต่อเรา</a>
+    </div>
+    <div>&copy; 2026 Toru Fukui</div>
+  </div>
+</footer>
+<!--/chrome:foot-->
+
+</body>
+</html>
