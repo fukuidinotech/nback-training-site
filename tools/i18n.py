@@ -30,6 +30,9 @@ BASE = "https://fukuidinotech.github.io/nback-training-site/"
 PAGES = ["index.html", "privacy.html", "terms.html", "disclaimer.html"]
 NAV_PAGES = PAGES
 FOOT_PAGES = ["privacy.html", "terms.html", "disclaimer.html"]
+# 日本語だけのページ（特定商取引法に基づく表記・2026-12-26〜）。日本の法律の表示なので、ほかの言語版は作らない。
+# ほかの言語への切替は、その言語のトップへ送る
+JA_ONLY = {"tokushoho.html": "特定商取引法に基づく表記"}
 CONTACT = "fukuidinotech@gmail.com"
 
 LANGS = {
@@ -194,6 +197,15 @@ MONTHS = {
 }
 
 
+def pages_for(lang: str) -> list[str]:
+    return PAGES + (list(JA_ONLY) if lang == "ja" else [])
+
+
+def langs_for(page: str) -> list[str]:
+    """そのページがある言語"""
+    return ["ja"] if page in JA_ONLY else list(LANGS)
+
+
 def url_for(lang: str, page: str) -> str:
     d = LANGS[lang]["dir"]
     return BASE + (f"{d}/{page}" if d else page)
@@ -262,10 +274,11 @@ def share_tags(lang: str, page: str) -> list[str]:
 
 def block_alt(lang: str, page: str) -> str:
     lines = [f'<link rel="canonical" href="{url_for(lang, page)}">']
-    for other in LANGS:
+    for other in langs_for(page):
         lines.append(f'<link rel="alternate" hreflang="{other}" href="{url_for(other, page)}">')
     # 一致する言語が無い人には英語を出す
-    lines.append(f'<link rel="alternate" hreflang="x-default" href="{url_for("en", page)}">')
+    if page not in JA_ONLY:
+        lines.append(f'<link rel="alternate" hreflang="x-default" href="{url_for("en", page)}">')
     # フォントは fonts/ に置いて自前で配る。Google Fonts から読むと訪問者の IP が Google に渡り、
     # EU では同意なしの送信として賠償を命じた判決がある（LG München 2022-01-20）。外から読み込まない
     lines.append(f'<link rel="stylesheet" href="{asset(lang, "fonts/fonts.css")}">')
@@ -301,7 +314,7 @@ def block_head(lang: str, page: str) -> str:
     for other, ocfg in LANGS.items():
         cur = ' aria-current="true"' if other == lang else ""
         out.append(f'          <li><a lang="{other}" hreflang="{other}" '
-                   f'href="{rel(lang, other, page)}"{cur}>{ocfg["native"]}</a></li>')
+                   f'href="{rel(lang, other, page if other in langs_for(page) else "index.html")}"{cur}>{ocfg["native"]}</a></li>')
     out.append('        </ul>')
     out.append('      </details>')
     out.append('    </nav>')
@@ -315,6 +328,8 @@ def block_foot(lang: str, page: str) -> str:
     out = ['<footer>', '  <div class="container">', '    <div>']
     for name, label in zip(FOOT_PAGES, cfg["foot"]):
         out.append(f'      <a href="{name}">{label}</a>')
+    if lang == "ja":
+        out += [f'      <a href="{name}">{label}</a>' for name, label in JA_ONLY.items()]
     out.append(f'      <a href="mailto:{CONTACT}">{cfg["foot"][3]}</a>')
     out.append('    </div>')
     out.append('    <div>&copy; 2026 Toru Fukui</div>')
@@ -347,7 +362,7 @@ def sitemap() -> str:
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for lang in LANGS:
-        for page in PAGES:
+        for page in pages_for(lang):
             out.append(f"  <url><loc>{url_for(lang, page)}</loc></url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
@@ -357,7 +372,7 @@ def main() -> int:
     check = "--check" in sys.argv
     stale, missing = [], []
     for lang, cfg in LANGS.items():
-        for page in PAGES:
+        for page in pages_for(lang):
             path = (ROOT / cfg["dir"] / page) if cfg["dir"] else (ROOT / page)
             if not path.exists():
                 missing.append(str(path.relative_to(ROOT)))
